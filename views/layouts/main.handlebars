@@ -1,0 +1,128 @@
+<!DOCTYPE html>​
+
+<html>
+
+<head>​
+    <title>{{titulo}}</title>
+    <meta name="viewport" content="width = device-width, initial-scale =1">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+    <script src="https://momentjs.com/downloads/moment.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.31/moment-timezone-with-data.min.js"></script>
+</head>​
+
+<body class= "text-dark" style="background-color: #f6f2f0;">
+    <nav class="navbar fixed-top navbar-expand-sm  navbar-light" style="background-color: #e4b94c;">
+        {{#if logado}} 
+            <a class="navbar-brand" href="/home">Bem Vindo  {{user}}</a>
+        {{else}}
+            <a class="navbar-brand" href="/home">{{titulo}}</a>
+        {{/if}}
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+                {{#if isAdministrador}}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Frequência
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/frequencia">Lancar Frequência</a>
+                        </div>
+                    </li> 
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Participante
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/participanteCreate">Cadastro Rápido</a>
+                            <a class="dropdown-item" href="/participanteProcura">Relacionar Atividades</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown2" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Usuário
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/pessoaCreate">Cadastrar</a>
+                            <a class="dropdown-item" href="/pessoaList">Gerenciar Usuários Cadastrados</a>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Relatório
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/relatorio">Relatório de Frequência</a>
+                        </div>
+                    </li>
+                {{/if}}
+
+                {{#if isProfessor}} 
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Relatório
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/relatorio">Relatório de Frequência</a>
+                        </div>
+                    </li>
+                {{/if}}
+
+                {{#if isOrganizador}} 
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Frequência
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/frequencia">Lancar Frequência</a>  
+                        </div>
+                    </li> 
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Participante
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="/participanteCreate">Cadastro Rápido</a>
+                            <a class="dropdown-item" href="/participanteProcura">Relacionar Atividades</a>
+                        </div>
+                    </li>
+                {{/if}}
+                {{#if logado}} 
+                    <li class="/logout">
+                        <a class="nav-link" href="/logout">Sair</a>
+                    </li>
+                {{/if}}
+            </ul>
+            </form>
+        </div>
+    </nav>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-1 col-md-4"> </div>
+            <div class="col-10 col-md-4">
+                 <br>
+                {{!-- <img src="../images/logo.png" width="100%" alt="não carregou a imagem" /> --}}
+            </div>
+        </div>
+    </div>
+    <br>
+    <center>
+        {{{body}}}
+    </center>
+</body>
+
+</html>
