@@ -21,7 +21,8 @@ module.exports = {
                                            { senha_pessoa: req.body.senha }],},
                               }).then((pessoas) => {
             if (pessoas.length <= 0) {
-                console.log("Pessoa " + req.body.login + " não encontrado!");
+                req.session.mensagem_login = 'Usuário e/ou senha inválido(s)!'; 
+                console.log(req.body.login + ' - Usuário e/ou senha inválido(s)!');
                 res.redirect('/login');
             }
             else  if(pessoas.length == 1) {
@@ -36,16 +37,18 @@ module.exports = {
                     tipo = 2;
                 }
 
-                req.session.login           = req.body.login;
-                req.session.user            = pessoas[0].nome_pessoa;
-                req.session.tipo            = tipo;
-                req.session.user_id         = pessoas[0].cod_pessoa;
+                req.session.login   = req.body.login;
+                req.session.user    = pessoas[0].nome_pessoa;
+                req.session.tipo    = tipo;
+                req.session.user_id = pessoas[0].cod_pessoa;
                 console.log("Pessoa " + req.session.login + "-" + req.session.user +  " acabou de conectar!"); 
                 
                 res.redirect('/home');
             }
             else{
-                console.log("Registro " + req.body.login + " duplicado!");
+                var msg  = 'Registro ' + req.body.login + ' duplicado!';
+                req.session.mensagem_login = msg; 
+                console.log(msg);
                 res.redirect('/login');
             }
         }).catch(async error => {

@@ -29,6 +29,15 @@
         <br>
         <div class="form-group">
             <button type="submit" class="btn col-sm-7 btn-block" style="background-color: #e4b94c;">Entrar</button>
+            {{#if mensagem_login}}​
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>Ops. Algo deu Errado!</strong>
+                    <br>{{mensagem_login}}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {{/if}}
             {{!-- <button onclick=cadastrar() class="btn col-sm-7 btn-block" style="background-color: #e4b94c;">Cadastrar Participante</button> --}}
         </div>
         <br>
