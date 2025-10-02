@@ -6,8 +6,8 @@ module.exports = {
     sessionControl(req, res, next) {
         res.locals.titulo = 'Controle de Frequência';
         res.locals.logado = false;
-        if (req.session.mensagem_login != undefined){
-            res.locals.mensagem_login = req.session.mensagem_login;
+        if (req.session.mensagem_usuario != undefined){
+            res.locals.mensagem_usuario = req.session.mensagem_usuario;
         } 
         
         if (req.session.login != undefined){

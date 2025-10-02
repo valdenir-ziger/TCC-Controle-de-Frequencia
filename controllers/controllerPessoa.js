@@ -21,7 +21,7 @@ module.exports = {
                                            { senha_pessoa: req.body.senha }],},
                               }).then((pessoas) => {
             if (pessoas.length <= 0) {
-                req.session.mensagem_login = 'Usuário e/ou senha inválido(s)!'; 
+                req.session.mensagem_usuario = 'Usuário e/ou senha inválido(s)!'; 
                 console.log(req.body.login + ' - Usuário e/ou senha inválido(s)!');
                 res.redirect('/login');
             }
@@ -42,12 +42,12 @@ module.exports = {
                 req.session.tipo    = tipo;
                 req.session.user_id = pessoas[0].cod_pessoa;
                 console.log("Pessoa " + req.session.login + "-" + req.session.user +  " acabou de conectar!"); 
-                
+                req.session.mensagem_usuario = ''; 
                 res.redirect('/home');
             }
             else{
                 var msg  = 'Registro ' + req.body.login + ' duplicado!';
-                req.session.mensagem_login = msg; 
+                req.session.mensagem_usuario = msg; 
                 console.log(msg);
                 res.redirect('/login');
             }

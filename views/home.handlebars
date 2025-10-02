@@ -2,22 +2,46 @@
 <html>
     <head></head>
     <body></body>
-    {{!-- {{#if isAdministrador}}
-        <div class="list-group col-3">
-            <a href="/frequencia" class="list-group-item list-group-item-action list-group-item-secondary">Lançar Frequência</a>
-            <a href="/participanteCreate" class="list-group-item list-group-item-action list-group-item-secondary">Visualizar Mais Votados</a>
-            <a href="/relatorio" class="list-group-item list-group-item-action list-group-item-secondary">Relatório de Frequência</a>
+    <div class="container" style="background-color: #f6f2f0;">
+        <div class="col">
+            <div class="col col-sm-7" style="background-color: #b4b1d8;">
+                <div class="col">
+                    <div> 
+                        <center>
+                        <form id="form_id" action="/add_new" method="post" enctype="multipart/form-data">
+                            <span id="fileLabelText">Arraste uma planiha ou clique para escolher</span>
+                            <br>
+                            <span id="fileLabelText">(máx 50 Mb)</span>
+                            <br><br>
+                            <div id="dropFileForm" >
+                                <input type="file" name="arquivoXLS" id="fileInput" onchange="addFiles(event)">
+                                <label for="fileInput"
+                                    id="fileLabel"
+                                    ondragover="overrideDefault(event);fileHover();"
+                                    ondragenter="overrideDefault(event); fileHover();"
+                                    ondragleave="overrideDefault(event); fileHoverEnd();"
+                                    ondrop="overrideDefault(event); fileHoverEnd(); addFiles(event)">
+                                    <i class="fa fa-download fa-5x"></i>
+                                </label>
+                            </div>
+                            <div class="form-group"></div>
+                                <button type="submit" name="button" class="save-btn col-sm-7 btn-block" style="background-color: #e4b94c;">Importar Dados</button>
+                                {{#if mensagem_usuario}}​
+                                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                        <strong>Envio de Arquivo</strong>
+                                        <br>{{mensagem_usuario}}
+                                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                {{/if}}
+                                <br>
+                            </div>
+                        </form>
+                        </center>
+                    </div>
+                </div>
+            </div>
         </div>
-    {{/if}}
-    {{#if isProfessor}}
-        <div class="list-group col-3">
-            <a href="/relatorio" class="list-group-item list-group-item-action list-group-item-secondary">Relatório de Frequência</a>
-        </div>
-    {{/if}}
-    {{#if isOrganizador}}
-        <div class="list-group col-3">
-            <a href="/frequencia" class="list-group-item list-group-item-action list-group-item-secondary">Lançar Frequência</a>
-            <a href="/participanteCreate" class="list-group-item list-group-item-action list-group-item-secondary">Visualizar Mais Votados</a>
-        </div>
-    {{/if}} --}}
+    </div>
 </html>
